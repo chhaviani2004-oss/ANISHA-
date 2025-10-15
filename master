@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello Master 💫</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
+      animation: glow 2s ease-in-out infinite alternate;
+      margin: 0 10px;
+      transition: opacity 1.5s ease;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ffb6c1; }
+      to { text-shadow: 0 0 20px #fff, 0 0 40px #ff69b4; }
+    }
+
+    .popup {
+      position: absolute;
+      font-size: 1.8rem;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(255,255,255,0.7);
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.1);
+      cursor: pointer;
+      user-select: none;
+      opacity: 0;
+      transform: scale(0.5);
+      animation: popupEffect 0.5s forwards;
+    }
+
+    @keyframes popupEffect {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      pointer-events: none;
+      animation: floatUp 4s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+    }
+
+    #muwah {
+      display: none;
+      position: absolute;
+      font-size: 3rem;
+      font-weight: bold;
+      color: #ff4b5c;
+      text-shadow: 0 0 25px #fff;
+    }
+
+    .kiss {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 3s linear forwards;
+      pointer-events: none;
+    }
+
+  </style>
+</head>
+<body>
+  <h1 id="mainText">Hello Master, welcome back to the magical world ✨</h1>
+  <div id="muwah">Muwahhh 😘💋</div>
+  <audio id="bgMusic" src="https://cdn.pixabay.com/download/audio/2023/02/13/audio_9f0efef2ba.mp3?filename=romantic-melody-139095.mp3"></audio>
+
+  <script>
+    const messages = [
+      "I love you 💖",
+      "You're amazing 🌟",
+      "Forever yours ❤️",
+      "You light up my world ✨",
+      "You’re my magic 💎",
+      "You're precious 💐",
+      "You’re my heart 💓",
+      "I missed you 😘"
+    ];
+
+    const colors = ["#ff4b5c", "#ff77aa", "#ffd166", "#a1c4fd", "#c2ffd8", "#fcb045", "#d4a5a5"];
+    const mainText = document.getElementById("mainText");
+    const muwah = document.getElementById("muwah");
+    const bgMusic = document.getElementById("bgMusic");
+
+    let msgIndex = 0;
+    let currentPopup = null;
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+      heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+
+    function createKiss() {
+      const kiss = document.createElement("div");
+      kiss.classList.add("kiss");
+      kiss.textContent = "💋";
+      kiss.style.left = Math.random() * 100 + "vw";
+      kiss.style.top = Math.random() * 100 + "vh";
+      document.body.appendChild(kiss);
+      setTimeout(() => kiss.remove(), 3000);
+    }
+
+    function showPopup(message) {
+      currentPopup = document.createElement("div");
+      currentPopup.classList.add("popup");
+      currentPopup.textContent = message;
+      currentPopup.style.left = Math.random() * 60 + "vw";
+      currentPopup.style.top = Math.random() * 60 + "vh";
+      currentPopup.style.color = colors[Math.floor(Math.random() * colors.length)];
+      document.body.appendChild(currentPopup);
+    }
+
+    function handleClick() {
+      if (msgIndex === 0) bgMusic.play();
+
+      // Remove previous popup if exists
+      if (currentPopup) {
+        currentPopup.remove();
+        currentPopup = null;
+        msgIndex++;
+      }
+
+      if (msgIndex < messages.length) {
+        showPopup(messages[msgIndex]);
+        createHeart();
+      } else if (msgIndex === messages.length) {
+        if (currentPopup) {
+          currentPopup.remove();
+          currentPopup = null;
+        }
+        mainText.style.display = "none";
+        muwah.style.display = "block";
+
+        // Sparkle kiss emojis all over for 5 seconds
+        const kissInterval = setInterval(createKiss, 200);
+        setTimeout(() => clearInterval(kissInterval), 5000);
+        msgIndex++;
+      }
+    }
+
+    document.addEventListener("click", handleClick);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleClick();
+    });
+  </script>
+</body>
+</html>
